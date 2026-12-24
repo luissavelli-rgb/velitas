@@ -59,16 +59,17 @@ ol{padding:0;margin:18px 0;list-style:none;display:grid;gap:10px}ol li{backgroun
 <svg id="hs" height="300" role="img" aria-label="Velas de Bitcoin. El precio llega cuatro veces a la línea amarilla y las cuatro veces baja en la vela siguiente."></svg>
 <p class="s" style="margin-top:8px">Precio real de Bitcoin, febrero de 2025. Cada vela es una hora.</p>
 <p>Muchas personas verían esto y querrían usarlo ya mismo. Nosotros hicimos otra cosa: contamos todas las veces que pasó en casi cuatro años. Aquí vas a ver qué salió y cómo revisar cualquier patrón antes de creerle.</p>
-<div class="k"><dl><div><dt>Línea amarilla</dt><dd>El promedio de las últimas 50 velas, donde las más recientes pesan más. En muchas gráficas se llama EMA 50.</dd></div><div><dt>Techo</dt><dd>Un nivel donde el precio parece chocar y devolverse.</dd></div><div><dt>Patrón</dt><dd>Un dibujo que se repite en la gráfica y que parece avisar lo que sigue.</dd></div></dl></div>
+<div class="k"><dl><div><dt>Línea amarilla</dt><dd><div data-dib="ema"></div>El promedio de las últimas 50 velas, donde las más recientes pesan más. En muchas gráficas se llama EMA 50.</dd></div><div><dt>Techo</dt><dd><div data-dib="techo"></div>Un nivel donde el precio parece chocar y devolverse.</dd></div><div><dt>Patrón</dt><dd><div data-dib="patron"></div>Un dibujo que se repite en la gráfica y que parece avisar lo que sigue.</dd></div></dl></div>
 </section>
 <section id="adivina" data-t="Adivina la vela" hidden><h2 tabindex="-1">¿Sube o baja la siguiente?</h2>
 <p>El precio viene desde abajo y acaba de llegar a la línea amarilla. Tú decides qué hace la próxima vela.</p>
-<svg id="gs" height="300" role="img" aria-label="Velas de Bitcoin hasta la línea amarilla"></svg>
+<svg id="gs" class="fija" height="300" role="img" aria-label="Velas de Bitcoin hasta la línea amarilla"></svg>
 <div class="f" id="gb"><button class="b up" data-g="1">Sube</button><button class="b dn" data-g="-1">Baja</button></div>
 <div id="gm" aria-live="polite"></div>
 </section>
 <section id="contar" data-t="A contar" hidden><h2 tabindex="-1">Con 6 toques parece buena. Con 1.734 es casi una moneda</h2>
 <p>Buscamos en Bitcoin cada vez que una vela verde llegó a la línea amarilla desde abajo. ¿Cuántas veces bajó la vela siguiente?</p>
+<div data-dib="contamos"></div>
 <div class="bar half"><div><span>Los 6 toques que jugaste</span><b>83%</b></div><i style="--w:83.3%"></i></div>
 <div class="bar half r"><div><span>Los 1.734 toques</span><b>52%</b></div><i style="--w:51.6%"></i></div>
 <div class="bar half n"><div><span>Después de cualquier vela verde, sin mirar la línea</span><b>52%</b></div><i style="--w:52.1%"></i></div>
@@ -78,7 +79,7 @@ ol{padding:0;margin:18px 0;list-style:none;display:grid;gap:10px}ol li{backgroun
 <p>Lanza 6 monedas. Acertar 4 o más parece talento, pero pasa por pura suerte más o menos una de cada tres veces.</p>
 <div class="co" id="co"></div><button class="b" id="cb">Lanzar 6 monedas</button><p class="s" id="cm" aria-live="polite" style="margin-top:10px"></p>
 <h3>Ahora decide tú</h3>
-<p>Probamos la misma regla en Solana, otra criptomoneda. En 2023 acertó <b class="y">55%</b> de 416 toques. Ya no son seis, son cientos. ¿Se la enseñarías a alguien?</p>
+<p>Probamos la misma regla en Solana, otra criptomoneda. En 2023 acertó <b class="y">55%</b> de 416 toques. Ya no son seis, son cientos. ¿Se la enseñarías a alguien?</p><div id="sol"></div>
 <div class="f" id="db"><button class="b" data-d="s" style="flex-basis:220px">Sí, son muchos casos</button><button class="b" data-d="n" style="flex-basis:220px">No, primero miraría otros años</button></div>
 <div id="dm" aria-live="polite"></div>
 </section>
@@ -87,7 +88,7 @@ ol{padding:0;margin:18px 0;list-style:none;display:grid;gap:10px}ol li{backgroun
 <div class="four" id="four"></div>
 <p>En tres de las cuatro hay al menos una que baja. Eso es <b class="y">75%</b>, lo mismo que sacar al menos un sello en dos lanzamientos de moneda.</p>
 <h3>La prueba de la línea inventada</h3>
-<p>Para saber si la línea amarilla hacía algo, la movimos a lugares donde no hay nada y contamos otra vez. ¿Cuántas veces bajó al menos una de las dos velas siguientes?</p>
+<p>Para saber si la línea amarilla hacía algo, la movimos a lugares donde no hay nada y contamos otra vez. ¿Cuántas veces bajó al menos una de las dos velas siguientes?</p><div data-dib="inventada"></div>
 <div class="bar"><div><span>Línea amarilla de verdad</span><b>77,6%</b></div><i style="--w:77.6%"></i></div>
 <div class="bar n"><div><span>Líneas inventadas</span><b>77,8%</b></div><i style="--w:77.8%"></i></div>
 <div class="bar n"><div><span>Cualquier vela verde</span><b>77,0%</b></div><i style="--w:77%"></i></div>
@@ -100,20 +101,20 @@ ol{padding:0;margin:18px 0;list-style:none;display:grid;gap:10px}ol li{backgroun
 <p>Vas perdiendo <b class="y">$126.000</b> de tus $200.000 y ya no te alcanza para doblar otra vez. Todo eso era para ganar $2.000. Compruébalo con dinero de mentira:</p>
 <label for="ac">¿Cuántas velas aciertas de cada 100?</label>
 <select id="ac"><option value="50">50, como una moneda</option><option value="52">52, como la regla de la línea amarilla</option><option value="55">55, como el mejor año que encontramos</option></select>
-<svg id="ss" height="230" role="img" aria-label="Saldo ronda por ronda, doblando y arriesgando siempre lo mismo"></svg>
+<div><svg id="ss" class="fija" height="230" role="img" aria-label="Saldo ronda por ronda, doblando y arriesgando siempre lo mismo"></svg>
 <div class="f"><button class="b" id="s1">1 ronda</button><button class="b m" id="s100">100 rondas</button><button class="b" id="s0">Reiniciar</button></div>
 <div id="sm" aria-live="polite"></div>
-<p class="s">Una ronda termina cuando aciertas o cuando ya no te alcanza para doblar. Aquí, si aciertas, ganas lo mismo que arriesgaste. No incluye comisiones, que restan en cada operación.</p>
-<h3>Doblar no mejora la regla</h3>
+<p class="s">Una ronda termina cuando aciertas o cuando ya no te alcanza para doblar. Aquí, si aciertas, ganas lo mismo que arriesgaste. No incluye comisiones, que restan en cada operación.</p></div>
+<h3>Doblar no mejora la regla</h3><div data-dib="doblando"></div>
 <p>Acertar 50 de cada 100 no deja ganancia en promedio, dobles o no. Lo que cambia al doblar es cómo se ve: muchas rondas buenas y chiquitas, y de pronto una que se lleva casi todo. Si empiezas con $200.000 y aciertas la mitad, cerca de 6 de cada 10 veces ese golpe llega antes de las 100 rondas.</p>
 </section>
 <section id="lista" data-t="Tu lista" hidden><h2 tabindex="-1">Cinco preguntas antes de creerle a un patrón</h2>
-<ol><li><b>¿Cuántas veces lo conté?</b>Seis aciertos no dicen casi nada. Busca cientos de casos y anota también los que fallaron.</li>
-<li><b>¿Funciona donde no lo encontré?</b>Pruébalo en otros años y en otro mercado. Si solo sirve donde lo descubriste, lo más probable es que fuera suerte.</li>
-<li><b>¿Le gana a una línea inventada?</b>Si cualquier línea da lo mismo, la tuya no está haciendo nada.</li>
-<li><b>¿Queda algo después de las comisiones?</b>En nuestros 7.048 toques, el precio se movió a favor en promedio 0,0005%. Casi cualquier comisión se come eso.</li>
-<li><b>¿Funciona sin doblar?</b>Mide siempre arriesgando lo mismo cada vez.</li></ol>
-<div class="k"><p><strong>Para practicar esta semana</strong></p><p>Abre una gráfica cualquiera y elige un patrón que te guste. Antes de que salga la siguiente vela, escribe “sube” o “baja”. Hazlo 20 veces, sin dinero, y anota aciertos y fallas.</p><p>Veinte no alcanzan para saber si sirve. Pero vas a notar lo fácil que es recordar solo los aciertos.</p></div>
+<ol><li><b>¿Cuántas veces lo conté?</b><div data-dib="l1"></div>Seis aciertos no dicen casi nada. Busca cientos de casos y anota también los que fallaron.</li>
+<li><b>¿Funciona donde no lo encontré?</b><div data-dib="l2"></div>Pruébalo en otros años y en otro mercado. Si solo sirve donde lo descubriste, lo más probable es que fuera suerte.</li>
+<li><b>¿Le gana a una línea inventada?</b><div data-dib="l3"></div>Si cualquier línea da lo mismo, la tuya no está haciendo nada.</li>
+<li><b>¿Queda algo después de las comisiones?</b><div data-dib="l4"></div>En nuestros 7.048 toques, el precio se movió a favor en promedio 0,0005%. Casi cualquier comisión se come eso.</li>
+<li><b>¿Funciona sin doblar?</b><div data-dib="l5"></div>Mide siempre arriesgando lo mismo cada vez.</li></ol>
+<div class="k"><p><strong>Para practicar esta semana</strong></p><p>Abre una gráfica cualquiera y elige un patrón que te guste. Antes de que salga la siguiente vela, escribe “sube” o “baja”. Hazlo 20 veces, sin dinero, y anota aciertos y fallas.</p><div data-dib="anota"></div><p>Veinte no alcanzan para saber si sirve. Pero vas a notar lo fácil que es recordar solo los aciertos.</p></div>
 <h3>De dónde salen los números</h3>
 <p class="s">Contamos velas de una hora de Bitcoin, Ethereum, Solana y BNB, de enero de 2023 a noviembre de 2026 (fuente: Binance). Un toque es una vela verde que cierra muy cerca de la línea, después de tres velas que cerraron por debajo. Las velas que no se movieron no cuentan como acierto ni como falla. Podría existir una ventaja muy pequeña que no vimos, o una en otras velas u otros mercados. Escogimos la primera gráfica y los seis toques porque ahí la regla se ve bien: esa es la trampa que queríamos mostrarte.</p>
 </section>
@@ -121,7 +122,7 @@ ol{padding:0;margin:18px 0;list-style:none;display:grid;gap:10px}ol li{backgroun
 <p class="s">Esta lección es educativa y no recomienda comprar ni vender nada. Los precios son del pasado y el dinero es de mentira.</p></section>
 </main>
 <footer><button class="b" id="pv">Atrás</button><button class="b m" id="nx">Siguiente</button></footer>
-<script src="sonidos.js"></script><script src="movimiento.js"></script>
+<script src="sonidos.js"></script><script src="movimiento.js"></script><script src="dibujos.js"></script>
 <script>{
 const son=window.son||new Proxy({},{get:()=>()=>{}});
 // velas: [apertura, máximo, mínimo, cierre, línea amarilla]. Precio real de Bitcoin por hora.
@@ -130,17 +131,17 @@ const $=i=>document.getElementById(i),S=[...document.querySelectorAll('section')
 let st={v:0,g:[],q:{},d:''},cur=0,shown=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const cop=n=>(n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('es-CO'),dec=n=>String(n).replace('.',',');
-function chart(el,c,n,marks,q){const W=el.clientWidth;if(!W)return;const h=+el.getAttribute('height'),all=c.flat(),hi=Math.max(...all),lo=Math.min(...all),y=v=>h-24-(v-lo)/(hi-lo)*(h-48),sp=(W-20)/n,x=i=>10+sp*(i+.5),w=Math.max(3,sp*.66);
+function chart(el,c,n,marks,q,t){const W=el.clientWidth;if(!W)return;const h=+el.getAttribute('height'),all=c.flat(),hi=Math.max(...all),lo=Math.min(...all),y=v=>h-24-(v-lo)/(hi-lo)*(h-48),sp=(W-20)/n,x=i=>10+sp*(i+.5),w=Math.max(3,sp*.66);
  let s=q?`<rect x="${x(q)-sp/2}" y="8" width="${W-10-x(q)+sp/2}" height="${h-16}" rx="6" fill="#1c3568"/><text x="${(x(q)-sp/2+W-10)/2}" y="${h/2}" text-anchor="middle" style="font-size:24px">?</text>`:'';
  c.forEach((k,i)=>{const f=k[3]>=k[0]?'var(--up)':'var(--dn)',t=y(Math.max(k[0],k[3])),b=y(Math.min(k[0],k[3]));s+=`<path d="M${x(i)} ${y(k[1])}V${y(k[2])}" stroke="${f}" stroke-width="1.5"/><rect x="${x(i)-w/2}" y="${t}" width="${w}" height="${Math.max(2,b-t)}" fill="${f}"/>`});
  s+=`<polyline fill="none" stroke="var(--y)" stroke-width="3" stroke-linejoin="round" points="${c.map((k,i)=>x(i)+','+y(k[4])).join(' ')}"/>`;
- marks.forEach(i=>s+=`<circle cx="${x(i)}" cy="${y(c[i][4])}" r="12" fill="none" stroke="#fff" stroke-width="2.5"/>`);el.innerHTML=s}
+ marks.forEach(i=>s+=`<circle cx="${x(i)}" cy="${y(c[i][4])}" r="12" fill="none" stroke="#fff" stroke-width="2.5" class="z zz" style="--d:.3s"/>`);if(t)s+=`<text x="${x(marks[0])-18}" y="${Math.max(20,y(c[marks[0]][4])-16)}" text-anchor="end" style="paint-order:stroke;stroke:#050c1d;stroke-width:5px">Toca la línea</text>`;el.innerHTML=s;el.classList.add('va')}
 const pj=(red,m)=>{const a=red?'#f2495c':'#1fc77e',d=red?'#c02a40':'#119a5e',i='#13203f';return`<svg viewBox="0 0 120 168" aria-hidden="true"><path d="M60 6V40M42 132V154M78 132V154" stroke="${d}" stroke-width="9" stroke-linecap="round"/><path d="M34 156h16M70 156h16" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M20 84Q6 ${m==='yay'?'76 6 54':'90 8 108'}M100 84Q114 ${m==='yay'?'76 114 54':'90 112 108'}" stroke="${d}" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="18" y="28" width="84" height="108" rx="16" fill="${a}"/><circle cx="43" cy="66" r="15" fill="#fff"/><circle cx="77" cy="66" r="15" fill="#fff"/><circle cx="46" cy="68" r="7.5" fill="${i}"/><circle cx="80" cy="68" r="7.5" fill="${i}"/>${red?`<path d="M32 46h20M68 46h20" stroke="${i}" stroke-width="4" stroke-linecap="round"/>`:''}<path d="${m==='yay'?'M44 92Q60 118 76 92Z':'M48 95Q60 107 72 95'}" fill="${m==='yay'?i:'none'}" stroke="${i}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
 son.velita=pj(false,'yay');
 // adivina la vela
 function game(){const all=st.g.length===G.length,op=shown||all,i=op?st.g.length-1:st.g.length,r=G[i],n=r.c.length;
  $('nx').classList.toggle('m',all);$('nx').textContent=all?'Siguiente':'Saltar el juego';
- chart($('gs'),op?r.c:r.c.slice(0,n-1),n+1,[n-2],op?0:n-1);$('gb').hidden=op;
+ chart($('gs'),op?r.c:r.c.slice(0,n-1),n+1,[n-2],op?0:n-1,1);$('gb').hidden=op;
  const mine=st.g.filter((a,j)=>a===G[j].r).length,rule=st.g.filter((a,j)=>G[j].r<0).length;
  if(!op){$('gm').innerHTML=`<p class="s">Toque ${i+1} de 6.${i?` Llevas ${mine} de ${i}. La regla “siempre baja” lleva ${rule}.`:''}</p>`;return}
  const que=r.r<0?'bajó':'subió';
@@ -154,7 +155,8 @@ coins([1,0,1,1,0,1]);$('cm').textContent='Este ejemplo acertó 4 de 6. Prueba va
 $('cb').onclick=()=>{const a=Array.from({length:6},()=>Math.random()<.5?1:0),k=a.reduce((x,y)=>x+y);cn++;if(k>3)ch++;son.precio(k/6);coins(a);$('cm').textContent=`Acertaste ${k} de 6 por suerte. En ${cn} ${cn===1?'intento':'intentos'}, sacaste 4 o más ${ch} ${ch===1?'vez':'veces'}.`};
 // años y mercados
 const Y=[['Bitcoin',53.9,52.4,48.6,51.5],['Ethereum',52.7,54.4,48.2,51.5],['Solana',55.3,54.5,49.4,53.5],['BNB',50.9,54.9,51.8,53]];
-function dec2(){if(!st.d)return;$('db').hidden=true;$('dm').innerHTML=`<div class="k"><p><strong>${st.d==='n'?'Buena decisión.':'Es lo que casi todo el mundo pensaría.'} En 2025, en Solana, acertó 49%.</strong></p><p>Fueron 451 toques con la misma regla. La ventaja de 2023 desapareció justo cuando alguien ya la estaría usando.</p></div>
+const sol=()=>$('sol').innerHTML=dib.q('l2sol',st.d?0:undefined);
+function dec2(){sol();if(!st.d)return;$('db').hidden=true;$('dm').innerHTML=`<div class="k"><p><strong>${st.d==='n'?'Buena decisión.':'Es lo que casi todo el mundo pensaría.'} En 2025, en Solana, acertó 49%.</strong></p><p>Fueron 451 toques con la misma regla. La ventaja de 2023 desapareció justo cuando alguien ya la estaría usando.</p></div>
  <p>Aquí están los cuatro mercados y los cuatro años. Cada número es el porcentaje de veces que la vela siguiente bajó:</p><table><thead><tr><th></th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody>${Y.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(v=>`<td class="${v===55.3?'w':v<50?'l':''}">${v.toFixed(1).replace('.',',')}</td>`).join('')}</tr>`).join('')}</tbody></table>
  <p>Con 16 casillas, alguna tiene que salir bonita por suerte. Si solo te muestran la amarilla, parece un hallazgo. Si te muestran todas, ves que se mueven alrededor de la mitad.</p><p class="s">2026 va hasta noviembre.</p>`}
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st.d=b.dataset.d;save();dec2();st.d==='n'?son.ok('#dm .k'):son.no()});
@@ -179,12 +181,12 @@ const Q=[['Hoy un patrón acertó 8 de 10 veces. ¿Qué haces?',[['Arriesgo más
 ['Alguien promete: “una de las próximas dos velas baja, 75% seguro”. ¿Qué significa?',[['Que encontró un buen patrón','Prueba la misma frase con una moneda: también da 75%.'],['Que hay que entrar en las dos','Darse dos oportunidades no mejora cada una.'],['Nada especial','Con una moneda pasa lo mismo.']],2],
 ['Fallaste la primera. ¿Qué tan probable es acertar la segunda?',[['Más o menos igual que antes','La vela no recuerda que perdiste.'],['Más alta, porque ya tocaba','Las velas no tienen turnos.'],['Casi segura si arriesgo el doble','Doblar cambia cuánto arriesgas, no lo que hace el precio.']],0],
 ['Doblando, ganaste 60 rondas seguidas. ¿Tu regla es buena?',[['Sí, 60 seguidas no es suerte','Doblando, casi todas las rondas terminan bien, aunque adivines con una moneda.'],['No lo sé: tengo que medirla sin doblar','Así ves cuánto acierta de verdad, sin que doblar lo tape.'],['Sí, y ya puedo empezar con más','El golpe grande llega de una sola vez, y sería más grande.']],1]];
-function quiz(){$('qz').innerHTML=Q.map((q,i)=>{const a=st.q[i]||[],ok=a.includes(q[2]);return`<fieldset><legend>${q[0]}</legend>${q[1].map((o,j)=>`<button class="b o ${ok&&j===q[2]?'ok':''}" data-i="${i}" data-j="${j}" ${ok||a.includes(j)?'disabled':''}>${o[0]}${ok&&j===q[2]?' ✓':''}</button>`).join('')}<div aria-live="polite">${a.length?`<p><b>${ok?'Eso es.':'Todavía no. Prueba otra.'}</b> ${q[1][a.at(-1)][1]}</p>`:''}</div></fieldset>`}).join('');
+function quiz(){$('qz').innerHTML=Q.map((q,i)=>{const a=st.q[i]||[],ok=a.includes(q[2]);return`<fieldset><legend>${q[0]}</legend>${dib.q(`l2q${i}`,a.at(-1))}${q[1].map((o,j)=>`<button class="b o ${ok&&j===q[2]?'ok':''}" data-i="${i}" data-j="${j}" ${ok||a.includes(j)?'disabled':''}>${o[0]}${ok&&j===q[2]?' ✓':''}</button>`).join('')}<div aria-live="polite">${a.length?`<p><b>${ok?'Eso es.':'Todavía no. Prueba otra.'}</b> ${q[1][a.at(-1)][1]}</p>`:''}</div></fieldset>`}).join('');
  document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const k=b.dataset.i;(st.q[k]=st.q[k]||[]).push(+b.dataset.j);+b.dataset.j===Q[k][2]?son.ok(`[data-i='${k}'].ok`):son.no();save();quiz();if($('again'))son.fin();document.querySelector(`[data-i="${k}"]:not(:disabled)`)?.focus()});
  if(!Q.every((q,i)=>(st.q[i]||[]).includes(q[2]))){$('fin').innerHTML='';return}
  const n=Q.filter((q,i)=>st.q[i][0]===q[2]).length;
  $('fin').innerHTML=`<div class="k"><p><strong>Terminaste la lección. ${n} de 5 al primer intento.</strong></p><p>La próxima vez que alguien te muestre una regla que “casi siempre gana”, ya tienes cinco preguntas para hacerle.</p></div><button class="b" id="again">Empezar de nuevo</button><p></p>`;
- $('again').onclick=()=>{st={v:0,g:[],q:{},d:''};shown=false;save();quiz();$('db').hidden=false;$('dm').innerHTML='';go(0)}}
+ $('again').onclick=()=>{st={v:0,g:[],q:{},d:''};shown=false;save();quiz();$('db').hidden=false;$('dm').innerHTML='';sol();go(0)}}
 // navegación
 $('nav').innerHTML=S.map((s,i)=>`<button data-n="${i}" aria-label="${s.dataset.t}"></button>`).join('');
 const draw=()=>[()=>chart($('hs'),H.c,H.c.length,H.m),game,,,sim][cur]?.();
