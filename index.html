@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Velitas: Trading Independiente</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1630"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Aprende a leer gráficas de velas con lecciones cortas y dinero de mentira.">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a1630;--p:#13264f;--p2:#1c3568;--ink:#f6f8fc;--g:#b4c2dd;--y:#f7d046;--up:#2fc98c;--dn:#ff6b61}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main,.top{max-width:760px;margin:auto;padding-inline:18px}main{padding-bottom:110px}
+.top{padding-top:14px;font-weight:800;font-size:18px;margin-bottom:0}.top span{font-weight:400;font-size:15px;color:var(--g)}
+h1,h2{font-weight:800;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:16px 0 10px}h1{font-size:clamp(32px,8vw,46px)}h1:focus{outline:0}h2{font-size:24px;margin-top:32px}
+p{margin:0 0 12px;max-width:64ch}.s{color:var(--g);font-size:15px}
+svg{display:block;width:100%}.gr{background:#050c1d;border-radius:14px}
+svg text{font:600 14px Figtree,system-ui,sans-serif;fill:var(--ink)}
+.b{font:800 17px/1.25 Figtree,system-ui,sans-serif;min-height:50px;padding:10px 16px;border-radius:12px;border:2px solid var(--p2);background:var(--p);color:var(--ink);cursor:pointer}
+.b.m{background:var(--y);border-color:var(--y);color:#1b1500;width:100%}.b:disabled{opacity:.45;cursor:default}
+.b[aria-pressed=true]{border-color:var(--y);background:var(--p2)}.up{border-color:var(--up)}.dn{border-color:var(--dn)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.f>.b{flex:1 1 96px}.w>.b{flex:0 1 auto;font-size:15px;font-weight:600;min-height:44px}
+.k{background:var(--p);border-radius:14px;padding:16px 18px;margin:16px 0}.k>:last-child{margin-bottom:0}.k strong{font-size:19px;line-height:1.3}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.big div{background:var(--p);border-radius:12px;padding:12px}
+.big b{display:block;font-size:clamp(21px,6vw,30px);line-height:1.15}.big span{font-size:14px;color:var(--g);display:block;line-height:1.3}
+.ch{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;align-items:center;margin:14px 0}.ch>div{background:var(--ink);color:#13203f;border-radius:16px;padding:12px 16px}.ch p{margin:0}
+.duo{display:flex;justify-content:center;gap:26px;background:linear-gradient(#17408c,#1c3568);border-radius:18px;padding:22px 0 0;margin:14px 0;overflow:hidden}.duo svg{width:112px;margin-bottom:-8px}
+.le{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;margin-bottom:10px;font-weight:400}.le b{font-size:19px}.le span{color:var(--g);font-size:15px}.le i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--p2)}.le i::before{content:"";display:block;height:100%;width:var(--w);border-radius:9px;background:var(--y)}
+.it{border-bottom:1px solid var(--p2);padding:14px 0}.it div{display:flex;justify-content:space-between;gap:12px}.it b{white-space:nowrap;flex:none}.it p{margin:2px 0 6px}
+textarea{width:100%;font:16px/1.4 Figtree,system-ui,sans-serif;background:#050c1d;color:var(--ink);border:2px solid var(--p2);border-radius:10px;padding:10px;min-height:52px;resize:vertical}label{display:block;font-weight:600;margin-bottom:6px}
+#tab{position:fixed;inset:auto 0 0;background:#0d1c3e;border-top:1px solid var(--p2);display:flex;justify-content:center;padding:6px 10px 10px}
+#tab button{flex:0 1 180px;min-height:52px;border:0;background:none;color:var(--g);font:600 15px Figtree,system-ui,sans-serif;cursor:pointer;border-radius:10px}#tab button[aria-current]{color:var(--y);background:var(--p)}
+#le{position:fixed;inset:0;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr);z-index:2}#le iframe{width:100%;height:100%;border:0}#le .b{margin:8px 18px;justify-self:start;min-height:44px}
+.op{display:block;width:100%;text-align:left;font-weight:600;margin-bottom:10px;min-height:58px}
+.pt{display:flex;gap:5px;margin:14px 0 4px}.pt i{flex:1;height:6px;border-radius:9px;background:var(--p2)}.pt .v{background:var(--y)}
+.ca{list-style:none;padding:0;margin:0 0 14px;counter-reset:n}.ca .le{padding:14px 16px}.ca .hecho b::after{content:" ✓";color:var(--up)}
+.ay{border-left:0;background:var(--ink);color:#13203f;border-radius:14px;padding:12px 16px;margin:0 0 16px}
+.t{background:none;border:0;color:var(--g);font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0;cursor:pointer;text-decoration:underline}
+.pl{padding:0;margin:0 0 18px;list-style:none;display:grid;gap:10px}.pl li{background:var(--p);border-radius:14px;padding:14px 16px}.pl b{display:block;font-size:18px;margin-bottom:3px}a{color:var(--y)}input[type=range]{width:100%;height:44px;accent-color:var(--y);margin:0 0 8px}
+</style></head><body>
+<p class="top">Velitas <span>Trading Independiente</span></p>
+<main>
+<section id="bienvenida" hidden><div id="bv"></div></section>
+<section id="inicio"><h1 tabindex="-1">Aprende a leer el mercado, vela por vela</h1><div class="duo" id="duo"></div><div id="hi"></div><div id="cam"></div><h2>Todas las lecciones</h2><div id="ls"></div><button class="t" id="otra">Cambiar mis respuestas</button>
+<p class="s">Velitas es educativa. No recomienda comprar ni vender nada, y nadie puede prometerte ganancias. <a href="privacidad.html">Privacidad y condiciones</a></p></section>
+<section id="meta" hidden><h1 tabindex="-1">Tu meta, con los pies en la tierra</h1><div id="me"></div></section>
+<section id="practica" hidden><h1 tabindex="-1">Practica con dinero de mentira</h1><p class="s" id="pf"></p>
+<div class="big"><div><b id="sa"></b><span>tu saldo de mentira</span></div><div><b id="nu"></b><span>gráficas practicadas</span></div></div>
+<svg id="gx" class="gr" height="300" role="img"></svg>
+<button class="t" id="ayb"></button><div id="de"><h2>1. ¿Qué ves en la gráfica?</h2><div class="f w" id="mo"></div><div id="ayt" aria-live="polite"></div><h2>2. ¿Cuánto arriesgas?</h2><div class="f" id="ri"></div><p class="s">Es lo que ganas o pierdes si el precio se mueve lo normal. Si se mueve el doble, es el doble.</p><div id="ayr"></div><h2>3. ¿Qué hará en las próximas 12 horas?</h2><div class="f" id="ac"></div><p class="s" id="fa"></p></div>
+<div id="re" aria-live="polite"></div></section>
+<section id="bitacora" hidden><h1 tabindex="-1">Tu bitácora</h1><div id="bi"></div></section>
+</main>
+<nav id="tab" aria-label="Secciones"></nav>
+<div id="le" hidden><button class="b" id="cl">Volver a Velitas</button><iframe id="fr" title="Lección"></iframe></div>
+<script src="sonidos.js"></script>
+<script>{
+const son=window.son||new Proxy({},{get:()=>()=>{}});
+const $=i=>document.getElementById(i),KEY='velitas-app-v1',INI=2e5;
+const pj=(red,m)=>{const a=red?'#f2495c':'#1fc77e',d=red?'#c02a40':'#119a5e',i='#13203f';return`<svg viewBox="0 0 120 168" aria-hidden="true"><path d="M60 6V40M42 132V154M78 132V154" stroke="${d}" stroke-width="9" stroke-linecap="round"/><path d="M34 156h16M70 156h16" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M20 84Q6 ${m==='yay'?'76 6 54':'90 8 108'}M100 84Q114 ${m==='yay'?'76 114 54':'90 112 108'}" stroke="${d}" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="18" y="28" width="84" height="108" rx="16" fill="${a}"/><circle cx="43" cy="66" r="15" fill="#fff"/><circle cx="77" cy="66" r="15" fill="#fff"/><circle cx="46" cy="68" r="7.5" fill="${i}"/><circle cx="80" cy="68" r="7.5" fill="${i}"/>${red?`<path d="M32 46h20M68 46h20" stroke="${i}" stroke-width="4" stroke-linecap="round"/>`:''}<path d="${m==='yay'?'M44 92Q60 118 76 92Z':'M48 95Q60 107 72 95'}" fill="${m==='yay'?i:'none'}" stroke="${i}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+const L=[['leccion-1.html','Tu primera vela','Qué cuenta una vela y cómo cuidar tu saldo','escuela-l1-v1',6],['leccion-2.html','Patrones que parecen reales','Cómo saber si una regla sirve o fue suerte','escuela-l2-v1',7],['leccion-3.html','Pisos y techos','Cómo encontrarlos y para qué sirven de verdad','escuela-l3-v1',6]];
+// Bitcoin por horas, enero de 2023 a noviembre de 2026: [qué se ve, casos, % de veces más arriba 12 horas después, explicación]
+const T={racha:['Cinco velas verdes seguidas',382,47,'Una racha cuenta lo que ya pasó. No avisa casi nada de lo que sigue.'],
+mecha:['Una mecha larga hacia abajo',224,58,'El precio cayó y se devolvió. Puede haber algo ahí, pero son pocos casos y falla unas 4 de cada 10 veces.'],
+techo:['El precio llega a un techo',258,47,'Es un nivel donde el precio ya se había devuelto. A veces se devuelve otra vez y a veces lo pasa.'],
+rompe:['El precio rompe su punto más alto en dos días',395,46,'Parece que va a seguir de largo. En estos casos ocurrió un poco menos de la mitad de las veces.'],
+caida:['Una caída fuerte',381,52,'Unos dicen que rebota y otros que sigue cayendo. Quedó casi como lanzar una moneda.'],
+gverde:['Una vela verde gigante',191,47,'Da ganas de subirse de afán. Pero el movimiento grande ya pasó.'],
+groja:['Una vela roja gigante',206,48,'Asusta, y con razón. Aun así, no dice hacia dónde irá después.'],
+quieto:['Las últimas horas estuvieron quietas',494,52,'Sin una razón clara para elegir, quedarse fuera es una buena decisión.']};
+const M=['Va subiendo','Va bajando','Llegó a un techo o a un piso','Una vela muy grande','Una mecha larga','No veo nada claro'];
+let st={o:[],r:2,m:null,b:0,ver:null,p:null,w:[],h:{},ay:false},G=[],by={},tab='inicio',anim=0,fr=99;// o: [gráfica, decisión, riesgo, motivo, nota, fecha]
+// lo que se explica en la práctica cuando la ayuda está prendida
+const AM=['Cada caída se detiene más arriba que la anterior. Compara el principio de la gráfica con el final.','Cada subida llega menos arriba que la anterior. Compara el principio de la gráfica con el final.','El precio vuelve a un nivel donde ya se había devuelto antes. Puede devolverse otra vez o pasar de largo.','Una vela mucho más larga que las demás: el precio se movió fuerte en una sola hora.','El precio fue lejos y se devolvió dentro de la misma hora. Por eso quedó la línea delgada.','También es una buena respuesta. Si no ves nada claro, puedes quedarte fuera.'];
+// preguntas de bienvenida: [texto, opciones, correcta o null, dibujo]
+const vs=(up,a,b,c,d)=>`<svg class="gr" viewBox="0 0 300 150" style="max-width:340px;margin:14px 0" aria-hidden="true"><path d="M150 ${a}V${d}" stroke="var(--${up?'up':'dn'})" stroke-width="5"/><rect x="125" y="${b}" width="50" height="${c-b}" rx="4" fill="var(--${up?'up':'dn'})"/></svg>`;
+const W=[['¿Cuánto sabes de trading?',['Nada todavía','He visto videos o leído algo','He practicado sin arriesgar dinero','He operado con dinero de verdad'],null],
+['¿Qué hizo el precio en esta vela roja?',['Terminó más arriba de donde empezó','Terminó más abajo de donde empezó','No lo sé todavía'],1,vs(0,18,35,115,135)],
+['¿Qué cuenta esta mecha larga de abajo?',['El precio cayó y después se devolvió','El precio va a seguir cayendo','No lo sé todavía'],0,vs(1,14,24,58,138)],
+['Una regla acertó 8 de 10 veces. ¿Qué harías?',['Empezar a usarla','Probarla muchas más veces sin dinero','No lo sé todavía'],1],
+['¿Qué te gustaría resolver primero?',['Entender las gráficas','Cuidar mejor mi dinero','No decidir por impulso','Saber qué reglas funcionan de verdad'],null],
+['¿Cuánto te imaginas ganar al mes con el trading?',['No tengo idea','Hasta $500.000','Cerca de $1 millón','Cerca de $3 millones','$5 millones o más'],null],
+['¿Con cuánto dinero te imaginas empezar algún día?',['No lo he pensado','Hasta $200.000','Cerca de $1 millón','$5 millones o más'],null],
+['¿Dónde te ves en un año?',['Viviendo del trading','Con un ingreso extra','Entendiendo el mercado y decidiendo por mi cuenta','Recuperando dinero que perdí','No lo sé todavía'],null],
+['¿Cuánto tiempo tienes al día?',['Unos 5 minutos','Unos 15 minutos','30 minutos o más'],null]];
+const NV={cero:['Desde el principio','Vamos paso a paso. En la práctica te daré pistas y empezarás arriesgando 1%.'],medio:['Con unas bases','Ya reconoces algunas cosas. Vamos directo a reforzar lo que falta y a practicar.'],alto:['Con experiencia','Lees bien las velas. Te sirve más poner a prueba tus reglas que repetir lo básico.']};
+// meta mensual y capital imaginados, en pesos, y los pasos de las barras
+const GM=[5e5,5e5,1e6,3e6,5e6],GC=[2e5,2e5,1e6,5e6],PM=[1e5,2e5,3e5,5e5,1e6,2e6,3e6,5e6,1e7],PC=[1e5,2e5,5e5,1e6,2e6,5e6,1e7,2e7,5e7,1e8],BUF=1.199**(1/12)-1;
+const pct=x=>{const p=x*100;return (p<10?p.toFixed(1):Math.round(p).toLocaleString('es-CO')).toString().replace(/\.(\d)$/,p<10?',$1':'.$1')+'%'};
+const ANO=['Vivir del trading en un año es algo que casi nadie logra. Conserva tu trabajo y tus otros ingresos. Así puedes aprender sin que el arriendo dependa de una gráfica.','Un ingreso que cambia de signo cada mes no sirve para pagar cuentas. Primero mira si tus decisiones de mentira dan resultado durante meses.','Esa es una meta que sí depende de ti. Entender lo que ves y decidir con calma se aprende practicando.','Querer recuperar rápido es lo que más empuja a arriesgar de más. Lo que perdiste ya pasó. Aquí empiezas de cero y con dinero de mentira.','No pasa nada. Primero aprende a leer. Después decides si esto es para ti, y decir que no también es una buena respuesta.'];
+const nivel=w=>{const c=[1,2,3].filter(i=>w[i]===W[i][2]).length;return c<2||(w[0]===0&&c<3)?'cero':c===3&&w[0]>1?'alto':'medio'};
+const META=[3,5,10],TI=8,vL=i=>{try{return JSON.parse(localStorage.getItem(L[i][3]))?.v??-1}catch{return-1}};
+// pasos del camino: [id, título, detalle, acción, hecho]
+function camino(){const n=nivel(st.p),f=st.p[4],N=st.o.length,l1=['l1','Tu primera vela','Lección completa, 6 partes',[0],vL(0)>=5],l2=['l2','Patrones que parecen reales','Lección completa, 7 partes',[1],vL(1)>=6],
+ l3=['l3','Pisos y techos','Lección completa, 6 partes',[2],vL(2)>=5],me=['me','Tu meta, con los pies en la tierra','Las cuentas, los datos y un plan de un año','meta',!!st.h.me],
+ pr=k=>['p'+k,`Practica ${k} gráficas`,`Llevas ${Math.min(N,k)} de ${k}`,null,N>=k],
+ fo=[['f0','Muchas velas cuentan un camino','Una parte corta sobre leer la gráfica entera',[0,'camino']],['f1','Primero, que no se te acabe','Una parte corta sobre cuánto arriesgar',[0,'cuidar']],['f2','Por qué doblar te deja sin saldo','Una parte corta sobre recuperar por impulso',[1,'doblar']],['f3','Contar antes de creer','Una parte corta sobre probar una regla',[1,'contar']]][f];
+ const F=[...fo,!!st.h[fo[0]]];return n==='cero'?[me,l1,...(f>1?[F]:[]),pr(5),l3,l2,pr(30)]:n==='medio'?[me,F,pr(10),l3,l2,pr(30)]:[me,pr(10),l2,l3,...(f===1||f===0?[F]:[]),pr(30)]}
+const filas=(c,a)=>c.map((x,i)=>`<li><button class="b le ${x[4]?'hecho':''}" data-c="${i}" ${a?'':'disabled style="opacity:1"'}><b>${x[1]}</b><span>${x[4]?'Listo':a&&c.findIndex(y=>!y[4])===i?'Sigue este':''}</span><span>${x[2]}</span></button></li>`).join('');
+const abrir=x=>{if(!x[3])return go('practica');if(x[3]==='meta')return go('meta');st.h[x[0]]=1;save();$('fr').src=L[x[3][0]][0]+(x[3][1]?'#'+x[3][1]:'');$('le').hidden=false;$('cl').focus()};
+function meta(){const cerca=(l,v)=>l.reduce((b,x,i)=>Math.abs(x-v)<Math.abs(l[b]-v)?i:b,0),p=st.p,dias=Math.ceil(100/META[p[TI]]);
+ if(!st.gm)st.gm=[cerca(PM,GM[p[5]]),cerca(PC,GC[p[6]])];
+ $('me').innerHTML=`<p>Mueve las dos barras. ${p[5]||p[6]?'Empiezan con lo que respondiste.':'Empiezan con un ejemplo.'}</p>
+<label for="gm" id="gl"></label><input type="range" id="gm" min="0" max="${PM.length-1}" value="${st.gm[0]}"><label for="gc" id="gk"></label><input type="range" id="gc" min="0" max="${PC.length-1}" value="${st.gm[1]}">
+<div id="gr" aria-live="polite"></div>
+<h2>Por qué casi nadie lo logra</h2>
+<div class="big"><div><b>97 de 100</b><span>perdieron dinero en Brasil, entre quienes hicieron day trading por 300 días o más</span></div><div><b>Menos de 1 de 100</b><span>ganaba de forma constante en Taiwán, después de pagar comisiones</span></div></div>
+<p>No es falta de ganas. Cada operación cuesta, el resultado de pocos días es casi todo suerte, y para llegar a una meta grande con poco dinero hay que arriesgar tanto que una mala racha lo borra.</p>
+<p class="s">Los estudios: <a href="https://ideas.repec.org/p/spa/wpaper/2019wpecon47.html">Brasil, futuros de acciones, personas que empezaron entre 2013 y 2015</a> y <a href="https://ideas.repec.org/a/eee/finmar/v18y2014icp1-24.html">Taiwán, 1992 a 2006</a>.</p>
+<h2>Sobre dónde te ves en un año</h2><div class="ch">${pj(false)}<div><p>${ANO[p[7]]}</p></div></div>
+<h2>Un plan que sí depende de ti</h2><ol class="pl"><li><b>Primer mes: aprende a leer</b>Termina las lecciones y practica 30 gráficas. Arriesga 1% en cada una.</li><li><b>Tres meses: junta tus datos</b>Llega a 100 gráficas con su motivo escrito. Con ${META[p[TI]]} al día, son unos ${dias} días de práctica.</li><li><b>Seis meses: mira la verdad</b>Revisa tu bitácora. ¿Qué lees bien y qué no? ¿Tu saldo de mentira creció o fue una sola jugada?</li><li><b>Un año: decide con pruebas</b>Si tus resultados no son buenos y constantes, no pongas dinero real. Si algún día lo haces, que sea poco, que no lo necesites y que nunca sea prestado.</li></ol>
+<p>Tu meta de verdad son ${META[p[TI]]} gráficas al día y una decisión bien pensada en cada una.</p><button class="b m" id="ok">Entendido, seguir mi camino</button>`;
+ const ver=()=>{const m=PM[st.gm[0]],c=PC[st.gm[1]],x=m/c,v=x/BUF;$('gl').textContent=`Quieres ganar ${cop(m)} al mes`;$('gk').textContent=`Empiezas con ${cop(c)}`;
+  $('gr').innerHTML=`<div class="k"><p><strong>Tendrías que ganar ${pct(x)} cada mes.</strong></p><p>${x>=1?'Eso es '+(x>1?'más que duplicar':'duplicar')+' todo tu dinero, todos los meses, sin fallar.':x>=.1?'Tendría que pasar todos los meses, sin fallar.':x>BUF?'Parece poco, pero sostenerlo mes tras mes es rarísimo.':'Los mejores lo han logrado en promedio, con años malos en el camino. Nadie te lo puede asegurar.'}</p></div>
+<div class="ch">${pj(true)}<div><b>Warren Buffett ganó en promedio 19,9% al año, más o menos ${pct(BUF)} al mes</b><p>${v>=1.5?`Tu meta pide ${Math.round(v).toLocaleString('es-CO')} veces eso.`:'Tu meta se parece a eso, y él es una excepción.'} A ese ritmo, ${cop(c)} darían unos ${cop(c*BUF)} al mes. Para ganar ${cop(m)} al mes necesitarías unos ${cop(Math.ceil(m/BUF/1e6)*1e6)}.</p></div></div><p class="s">Es el promedio de <a href="https://www.nbcdfw.com/news/business/money-report/warren-buffetts-return-tally-after-60-years-5502284/3832965/">Berkshire Hathaway, de 1965 a 2024</a>. Sirve para comparar. No es lo que vas a ganar.</p>`};
+ ver();[['gm',0],['gc',1]].forEach(([id,k])=>$(id).oninput=e=>{st.gm[k]=+e.target.value;save();ver();son.precio(st.gm[k]/9)});
+ $('ok').onclick=()=>{st.h.me=1;save();son.fin();go('inicio')}}
+function bienvenida(){const i=st.w.length,q=W[i],b=$('bv');$('tab').hidden=true;
+ if(!q){const n=nivel(st.w),ac=[1,2,3].filter(k=>st.w[k]===W[k][2]).length,ant=st.p;st.p=st.w;const c=camino();st.p=ant;
+  b.innerHTML=`<h1 tabindex="-1">Tu camino: ${NV[n][0].toLowerCase()}</h1><div class="ch">${pj(false,'yay')}<div><b>${n==='cero'?'Empezamos desde aquí':`Acertaste ${ac} de 3 preguntas sobre gráficas`}</b><p>${NV[n][1]}</p></div></div><div class="ch">${pj(true)}<div><b>Sobre tu meta</b><p>${st.w[5]?`Imaginas ganar ${['','hasta $500.000','cerca de $1 millón','cerca de $3 millones','$5 millones o más'][st.w[5]]} al mes. El primer paso es ver si las cuentas dan.`:'Todavía no tienes una cifra en mente. El primer paso es ver qué cuentas dan y cuáles no.'}</p></div></div><ol class="ca">${filas(c)}</ol><p>Tu meta: ${META[st.w[TI]]} gráficas al día.</p><button class="b m" id="ya">Empezar mi camino</button><button class="t" id="wa">Cambiar la última respuesta</button>`;
+  $('ya').onclick=()=>{st.p=st.w;st.w=[];st.gm=null;st.r=n==='cero'?1:2;st.ay=n==='cero';st.h={};save();go('inicio')}}
+ else{b.innerHTML=`<div class="pt" role="img" aria-label="Pregunta ${i+1} de ${W.length}">${W.map((_,j)=>`<i class="${j<=i?'v':''}"></i>`).join('')}</div>${i?'':`<div class="ch" style="margin-top:20px">${pj(false)}<div><b>Hola, soy Velita.</b><p>Son 9 preguntas cortas para armar tu camino. No hay notas: si no sabes algo, dilo y empezamos por ahí.</p></div></div>`}<h1 tabindex="-1">${q[0]}</h1>${q[3]||''}<div style="margin-top:18px">${q[1].map((o,j)=>`<button class="b op" data-w="${j}">${o}</button>`).join('')}</div>${i?'<button class="t" id="wa">Volver a la anterior</button>':`<button class="t" id="ws">${st.p?'Dejar mis respuestas como estaban':'Saltar las preguntas'}</button>`}`;
+  b.querySelectorAll('[data-w]').forEach(e=>e.onclick=()=>{const bien=q[2]!=null&&+e.dataset.w===q[2];b.querySelectorAll('button').forEach(x=>x.disabled=true);e.style.opacity=1;st.w.push(+e.dataset.w);save();const sigue=()=>{if(tab!=='bienvenida')return;bienvenida();scrollTo(0,0);b.querySelector('h1').focus({preventScroll:true})};if(bien){e.style.borderColor='var(--up)';son.ok(e);setTimeout(sigue,1000)}else{st.w.length===W.length?son.fin():son.precio(.3+st.w.length/10);sigue()}});
+  if($('ws'))$('ws').onclick=()=>{if(!st.p)st.p=[0,2,2,2,0,0,0,4,1],st.ay=true,st.r=1;save();go('inicio')}}
+ if($('wa'))$('wa').onclick=()=>{st.w.pop();save();bienvenida()}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const cop=n=>(n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('es-CO'),dec=n=>String(Math.abs(n)).replace('.',','),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const saldos=()=>{const v=[INI];st.o.forEach(a=>v.push(v.at(-1)*(1+a[1]*a[2]/100*(by[a[0]]?.u||0))));return v};
+const next=()=>{const n=new Map(G.map(g=>[g.id,0]));st.o.forEach(a=>n.set(a[0],(n.get(a[0])||0)+1));const m=Math.min(...n.values()),l=G.filter(g=>n.get(g.id)===m);return l[Math.floor(Math.random()*l.length)].id};
+function chart(el,c){const W=el.clientWidth;if(!W)return;const H=300,n=48,p=36,hi=Math.max(...c.map(k=>k[1])),lo=Math.min(...c.map(k=>k[2])),y=v=>H-22-(v-lo)/(hi-lo)*(H-44),sp=(W-20)/n,x=i=>10+sp*(i+.5),a=x(p-1)+sp/2,w=Math.max(3,sp*.66);
+ el.innerHTML=`<rect x="${a}" y="8" width="${W-10-a}" height="${H-16}" rx="6" fill="#13264f"/>${c.length<=p?`<text x="${(a+W-10)/2}" y="${H/2}" text-anchor="middle" style="font-size:28px">?</text>`:''}<path d="M10 ${y(c[p-1][3])}H${W-10}" stroke="#fff" stroke-dasharray="4 5" opacity=".7"/>`+c.map((k,i)=>{const q=k[3]>=k[0]?'var(--up)':'var(--dn)',t=y(Math.max(k[0],k[3])),b=y(Math.min(k[0],k[3]));return`<path d="M${x(i)} ${y(k[1])}V${y(k[2])}" stroke="${q}" stroke-width="1.5"/><rect x="${x(i)-w/2}" y="${t}" width="${w}" height="${Math.max(2,b-t)}" fill="${q}"/>`}).join('')}
+function inicio(){$('ls').innerHTML=L.map((l,i)=>{let v=null;try{v=JSON.parse(localStorage.getItem(l[3]))?.v}catch{}const p=v==null?0:Math.min(l[4],v+1);return`<button class="b le" data-l="${i}"><b>${l[1]}</b><span>${p===0?'Empezar':p===l[4]?'Repasar':'Seguir'}</span><span>${l[2]}</span><i style="--w:${p/l[4]*100}%"></i></button>`}).join('');
+ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{$('fr').src=L[b.dataset.l][0];$('le').hidden=false;$('cl').focus()});
+ const c=camino(),sg=c.find(x=>!x[4]),hoy=new Date(),hd=`${hoy.getDate()}/${hoy.getMonth()+1}`,m=META[st.p[TI]],hh=st.o.filter(a=>a[5]===hd).length;
+ $('cam').innerHTML=`<h2>Tu camino: ${NV[nivel(st.p)][0].toLowerCase()}</h2><ol class="ca">${filas(c,1)}</ol><p>${hh>=m?`Cumpliste tu meta de hoy: ${hh} de ${m} gráficas.`:`Hoy llevas ${hh} de ${m} gráficas.`}</p>`;
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>abrir(c[b.dataset.c]));$('otra').onclick=()=>{st.w=[];save();go('bienvenida')};
+ const v=saldos();$('hi').innerHTML=(st.o.length?`<div class="big"><div><b>${cop(v.at(-1))}</b><span>tu saldo de mentira</span></div><div><b>${st.o.length}</b><span>gráficas practicadas</span></div></div>`:'<p>Soy Velita y él es Velón. Te guiamos con lecciones cortas y gráficas reales del pasado. El dinero es de mentira.</p>')+`<button class="b m" id="ir">${sg?'Seguir: '+sg[1]:'Practicar otra gráfica'}</button>`;
+ $('ir').onclick=()=>sg?abrir(sg):go('practica')}
+$('cl').onclick=()=>{$('le').hidden=true;$('fr').src='about:blank';inicio()};
+function practica(){if(!G.length)return;const op=st.ver!=null&&st.o[st.ver],a=op?st.o[st.ver]:null;if(!a&&!by[st.g]){st.g=next();save()}
+ const g=by[a?a[0]:st.g],v=saldos(),n=a?Math.min(48,fr):36,done=a&&n===48;
+ $('pf').textContent=done?`Bitcoin, ${g.f}. Cada vela es una hora.`:'Bitcoin, una fecha que verás al final. Cada vela es una hora.';
+ chart($('gx'),g.c.slice(0,n));$('gx').setAttribute('aria-label',done?'Gráfica completa con las 12 horas siguientes':'Gráfica de velas en pausa');
+ const s=a&&!done?v.at(-2):v.at(-1);$('sa').textContent=cop(s);$('nu').textContent=st.o.length;$('de').hidden=!!a;$('ayb').hidden=!!a;$('ayb').textContent=st.ay?'Quitar las pistas de Velita':'Mostrar pistas de Velita';$('ayb').onclick=()=>{st.ay=!st.ay;save();practica()};
+ if(!a){$('mo').innerHTML=M.map((m,i)=>`<button class="b" data-m="${i}" aria-pressed="${st.m===i}">${m}</button>`).join('');$('ri').innerHTML=[1,2,5].map(r=>`<button class="b" data-r="${r}" aria-pressed="${st.r===r}">${r}% (${cop(s*r/100)})</button>`).join('');
+ $('ac').innerHTML=[[1,'Sube','up'],[-1,'Baja','dn'],[0,'Me quedo fuera','']].map(d=>`<button class="b ${d[2]}" data-a="${d[0]}" ${st.m==null?'disabled':''}>${d[1]}</button>`).join('');$('fa').textContent=st.m==null?'Primero elige qué ves. Así tu bitácora te mostrará qué lees bien.':'';
+ $('ayt').innerHTML=st.ay?`<div class="ch">${pj(false)}<div><p>${st.m==null?'Primero mira la gráfica entera, de izquierda a derecha. Después fíjate en las últimas velas. ¿Qué te llama la atención?':AM[st.m]}</p></div></div>`:'';$('ayr').innerHTML=st.r===5?`<div class="ch">${pj(true)}<div><p>Con 5%, ocho pérdidas normales seguidas se llevan una tercera parte de tu saldo.</p></div></div>`:'';
+ const on=(s,f)=>document.querySelectorAll(s).forEach(b=>b.onclick=()=>{f(b);const q=s.slice(1,-1);if(q!=='data-a'){save();practica();document.querySelector(`[${q}="${b.getAttribute(q)}"]`)?.focus({preventScroll:true})}});
+ on('[data-m]',b=>st.m=+b.dataset.m);on('[data-r]',b=>st.r=+b.dataset.r);on('[data-a]',b=>decide(+b.dataset.a))}
+ if(!done){$('re').innerHTML='';return}
+ const d=v.at(-1)-v.at(-2),t=T[g.s],up=g.p>0,ok=g.p!==0;
+ $('re').innerHTML=`<div class="k"><p><strong>El precio ${!ok?'quedó igual':up?'subió '+dec(g.p)+'%':'bajó '+dec(g.p)+'%'}. ${a[1]&&ok?(d>0?'Ganaste ':'Perdiste ')+cop(Math.abs(d))+' de mentira.':'Tu saldo sigue igual.'}</strong></p></div>
+<div class="ch">${pj(!up)}<div><b>${t[0]}</b><p>${t[3]}</p></div></div><p>Contamos ${t[1]} casos así. 12 horas después, el precio estaba más arriba en <b>${t[2]} de cada 100</b>.</p>
+<label for="no">¿Qué aprendiste de esta?</label><textarea id="no" maxlength="300" placeholder="Opcional. Se guarda en tu bitácora.">${esc(a[4]||'')}</textarea><button class="b m" id="ot" style="margin-top:12px">Otra gráfica</button>`;
+ $('no').oninput=e=>{a[4]=e.target.value;save()};$('ot').onclick=()=>{st.ver=null;st.g=next();st.m=null;save();practica();$('practica').scrollIntoView()}}
+function decide(x){const f=new Date();st.o.push([st.g,x,st.r,st.m,'',`${f.getDate()}/${f.getMonth()+1}`]);st.ver=st.o.length-1;save();clearInterval(anim);$('gx').scrollIntoView({block:'center'});
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){fr=99;practica();return}fr=36;practica();anim=setInterval(()=>{fr++;practica();const c=by[st.o[st.ver][0]].c,hi=Math.max(...c.map(k=>k[1])),lo=Math.min(...c.map(k=>k[2]));son.precio((c[fr-1][3]-lo)/(hi-lo));if(fr>=48){clearInterval(anim);fr=99;c[47][3]>=c[35][3]?son.sube():son.baja();const q=st.o[st.ver],u=by[q[0]].u;if(q[1]?q[1]*u>0:Math.abs(u)<.5)setTimeout(()=>son.ok('#re .k'),450)}},170)}
+function bitacora(){const v=saldos(),o=st.o;if(!o.length){$('bi').innerHTML=`<div class="ch">${pj(true)}<div><b>Todavía está vacía</b><p>Cada vez que practiques, aquí quedará qué viste, qué decidiste y qué pasó.</p></div></div><button class="b m" id="ib">Practicar ahora</button>`;$('ib').onclick=()=>go('practica');return}
+ const en=o.filter(a=>a[1]&&by[a[0]]),bien=a=>a[1]*by[a[0]].p>0,gn=en.filter(bien).length;
+ const W=Math.min(724,innerWidth-36),hi=Math.max(...v),lo=Math.min(...v),y=q=>hi===lo?70:120-(q-lo)/(hi-lo)*100,x=i=>12+i/(v.length-1)*(W-24);
+ $('bi').innerHTML=`<svg class="gr" height="140" role="img" aria-label="Tu saldo de mentira después de cada gráfica"><path d="M12 ${y(INI)}H${W-12}" stroke="#8fa6d6" stroke-dasharray="4 5"/><polyline fill="none" stroke="var(--y)" stroke-width="3" stroke-linejoin="round" points="${v.map((q,i)=>x(i)+','+y(q)).join(' ')}"/></svg>
+<div class="big"><div><b>${cop(v.at(-1))}</b><span>saldo de mentira (empezaste con ${cop(INI)})</span></div><div><b>${gn} de ${en.length}</b><span>acertaste cuando elegiste sube o baja</span></div></div>
+${en.length<30?`<p>Con ${en.length} ${en.length===1?'decisión':'decisiones'} manda la suerte. Llega a 30 antes de sacar conclusiones.</p>`:''}
+<h2>Qué lees mejor</h2>${M.map((m,i)=>{const l=en.filter(a=>a[3]===i);return l.length?`<div class="it"><div><span>${m}</span><b>${l.filter(bien).length} de ${l.length}</b></div></div>`:''}).join('')||'<p>Aún no has elegido sube o baja.</p>'}
+<h2>Tus decisiones</h2>${o.map((a,i)=>{const g=by[a[0]];if(!g)return'';const d=v[i+1]-v[i];return`<div class="it"><div><span>${T[g.s][0]}</span><b>${a[1]?(d>0?'+':'')+cop(d):'Fuera'}</b></div><p class="s">${a[5]}. Viste: ${M[a[3]].toLowerCase()}. ${a[1]?`Elegiste ${a[1]>0?'sube':'baja'} con ${a[2]}%.`:'Te quedaste fuera.'} El precio ${g.p>0?'subió':g.p<0?'bajó':'quedó igual,'} ${dec(g.p)}%.</p>${a[4]?`<p>${esc(a[4])}</p>`:''}</div>`}).reverse().join('')}
+<div id="rs" style="margin-top:22px"><button class="b" id="rb">Volver a empezar con ${cop(INI)}</button></div>`;
+ $('rb').onclick=()=>{$('rs').innerHTML=`<p>Se borrarán tus ${o.length} decisiones y tus notas. No se puede deshacer.</p><div class="f"><button class="b dn" id="r1">Borrar todo</button><button class="b" id="r2">Conservar</button></div>`;$('r1').onclick=()=>{Object.assign(st,{o:[],ver:null,m:null,g:null});save();bitacora()};$('r2').onclick=bitacora}}
+const TB=[['inicio','Aprender'],['practica','Practicar'],['bitacora','Bitácora']],V={inicio,practica,bitacora,bienvenida,meta};
+$('tab').innerHTML=TB.map(t=>`<button data-tab="${t[0]}">${t[1]}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+const go=t=>{if(location.hash.slice(1)===t)show();else location.hash=t};
+function show(e){const h=location.hash.slice(1);tab=V[h]?h:'inicio';if(!st.p)tab='bienvenida';$('tab').hidden=tab==='bienvenida';$('bienvenida').hidden=tab!=='bienvenida';$('meta').hidden=tab!=='meta';clearInterval(anim);fr=99;TB.forEach(t=>$(t[0]).hidden=t[0]!==tab);document.querySelectorAll('[data-tab]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.tab===tab));V[tab]();scrollTo(0,0);if(e)$(tab).querySelector('h1')?.focus({preventScroll:true})}
+addEventListener('hashchange',()=>show(true));let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;V[tab]()}});
+son.velita=pj(false,'yay');$('duo').innerHTML=pj(false,'yay')+pj(true);
+async function start(d){try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}if(d&&d.o)Object.assign(st,d);if(st.p&&st.p.length!==W.length)st.p=null,st.w=[];// las preguntas cambiaron
+ try{G=await(await fetch('graficas.json')).json();G.forEach(g=>by[g.id]=g)}catch{$('pf').textContent='No pudimos cargar las gráficas. Revisa tu internet y vuelve a abrir la app.'}show()}
+window.claude?.hot?.snapshot?.(()=>st);if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>

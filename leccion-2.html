@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Patrones que parecen reales</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1630"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a1630;--p:#13264f;--p2:#1c3568;--ink:#f6f8fc;--g:#b4c2dd;--y:#f7d046;--up:#2fc98c;--dn:#ff6b61}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:860px;margin:auto;padding-inline:18px}
+header{padding-top:14px}
+nav{display:flex;gap:5px}
+nav button{flex:1;height:44px;padding:0;border:0;background:none;cursor:pointer}
+nav button::after{content:"";display:block;height:6px;border-radius:9px;background:var(--p2)}
+nav button.v::after{background:#8f8142}nav button[aria-current]::after{background:var(--y)}
+#don{color:var(--g);font-size:15px;margin:0}
+section{padding:8px 0 20px}[hidden]{display:none!important}
+h1,h2{font-weight:800;line-height:1.08;margin:12px 0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,8vw,52px)}h2{font-size:clamp(29px,6.5vw,42px)}h1:focus,h2:focus{outline:0}
+h3{font-size:20px;line-height:1.25;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:66ch}
+.s{color:var(--g);font-size:15px}
+svg{display:block;width:100%;background:#050c1d;border-radius:14px}
+svg text{font:600 14px Figtree,system-ui,sans-serif;fill:var(--ink)}svg .e{fill:var(--g);font-size:13px}
+.b{font:800 17px/1.25 Figtree,system-ui,sans-serif;min-height:50px;padding:10px 18px;border-radius:12px;border:2px solid var(--p2);background:var(--p);color:var(--ink);cursor:pointer}
+.b:disabled{opacity:.45;cursor:default}
+.b.m{background:var(--y);border-color:var(--y);color:#1b1500}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.f{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.f>.b{flex:1 1 96px}
+.up{border-color:var(--up)}.dn{border-color:var(--dn)}
+.b[aria-pressed=true]{border-color:var(--y);background:var(--p2)}
+.k{background:var(--p);border-radius:14px;padding:16px 18px;margin:16px 0}.k p:last-child{margin:0}.k strong{font-size:19px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.big div{background:var(--p);border-radius:12px;padding:12px}.big b{display:block;font-size:clamp(22px,6vw,32px);line-height:1.15}.big span{font-size:14px;line-height:1.3;display:block;color:var(--g)}
+input[type=range]{width:100%;height:44px;accent-color:var(--y);margin:0}
+label{font-weight:600}
+fieldset{border:0;padding:0;margin:0 0 30px}legend{font-weight:800;font-size:19px;line-height:1.3;padding:0;margin-bottom:10px}
+.o{display:block;width:100%;text-align:left;font-weight:600;margin-bottom:8px}.o.ok{border-color:var(--up);opacity:1}
+.bar{margin:12px 0}.bar div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.bar b{font-size:20px;white-space:nowrap}
+.bar i{display:block;height:16px;border-radius:5px;background:var(--p2);margin-top:4px}.bar i::before{content:"";display:block;height:100%;width:var(--w);border-radius:5px;background:var(--y)}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px}
+footer{display:flex;gap:10px;padding-block:6px 40px}footer #nx{flex:1}
+b.y{color:var(--y)}.bar b{flex:none}dl{margin:0;display:grid;gap:12px}dt{font-weight:800}dd{margin:0;color:var(--g)}
+.r i::before{background:var(--dn)}.n i::before{background:#8fa6d6}.bar i{position:relative}.half i::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:#fff}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0;text-align:center}.four div{background:var(--p);border-radius:12px;padding:12px 4px;font-size:14px;line-height:1.3}.four svg{background:none;height:64px;margin-bottom:6px}
+.co{display:flex;gap:8px;margin:12px 0}.co span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--p2)}.co .si{background:var(--y);color:#1b1500}
+table{width:100%;border-collapse:separate;border-spacing:4px;font-size:15px;margin:14px 0;font-variant-numeric:tabular-nums}th{color:var(--g);font-weight:600;text-align:left;padding:4px 0}thead th{text-align:center}td{background:var(--p);border-radius:8px;text-align:center;padding:12px 0;font-weight:800}td.w{background:var(--y);color:#1b1500}td.l{color:var(--dn)}
+.st{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0;align-items:end;height:170px}.st div{text-align:center;font-size:13px;line-height:1.3}.st i{display:block;background:var(--dn);border-radius:4px;margin-top:4px}
+select{font:600 17px Figtree,system-ui,sans-serif;min-height:48px;width:100%;margin:6px 0 14px;padding:0 12px;border-radius:12px;border:2px solid var(--p2);background:var(--p);color:var(--ink)}
+ol{padding:0;margin:18px 0;list-style:none;display:grid;gap:10px}ol li{background:var(--p);border-radius:14px;padding:14px 16px;margin:0}ol li b{display:block;font-size:18px;line-height:1.3;margin-bottom:3px}
+</style></head><body>
+<header><p class="mk" style="margin:0 0 4px;font-weight:800;font-size:18px">Velitas <span style="font-weight:400;font-size:15px;color:var(--g)">Trading Independiente</span></p><nav id="nav" aria-label="Partes de la lección"></nav><p id="don"></p></header>
+<main>
+<section id="grafica" data-t="La gráfica"><h1 tabindex="-1">Patrones que parecen reales</h1>
+<p>Mira la línea amarilla. El precio sube, llega hasta ella y baja. Cuatro veces seguidas. ¿Encontraste una regla?</p>
+<svg id="hs" height="300" role="img" aria-label="Velas de Bitcoin. El precio llega cuatro veces a la línea amarilla y las cuatro veces baja en la vela siguiente."></svg>
+<p class="s" style="margin-top:8px">Precio real de Bitcoin, febrero de 2025. Cada vela es una hora.</p>
+<p>Muchas personas verían esto y querrían usarlo ya mismo. Nosotros hicimos otra cosa: contamos todas las veces que pasó en casi cuatro años. Aquí vas a ver qué salió y cómo revisar cualquier patrón antes de creerle.</p>
+<div class="k"><dl><div><dt>Línea amarilla</dt><dd>El promedio de las últimas 50 velas, donde las más recientes pesan más. En muchas gráficas se llama EMA 50.</dd></div><div><dt>Techo</dt><dd>Un nivel donde el precio parece chocar y devolverse.</dd></div><div><dt>Patrón</dt><dd>Un dibujo que se repite en la gráfica y que parece avisar lo que sigue.</dd></div></dl></div>
+</section>
+<section id="adivina" data-t="Adivina la vela" hidden><h2 tabindex="-1">¿Sube o baja la siguiente?</h2>
+<p>El precio viene desde abajo y acaba de llegar a la línea amarilla. Tú decides qué hace la próxima vela.</p>
+<svg id="gs" height="300" role="img" aria-label="Velas de Bitcoin hasta la línea amarilla"></svg>
+<div class="f" id="gb"><button class="b up" data-g="1">Sube</button><button class="b dn" data-g="-1">Baja</button></div>
+<div id="gm" aria-live="polite"></div>
+</section>
+<section id="contar" data-t="A contar" hidden><h2 tabindex="-1">Con 6 toques parece buena. Con 1.734 es casi una moneda</h2>
+<p>Buscamos en Bitcoin cada vez que una vela verde llegó a la línea amarilla desde abajo. ¿Cuántas veces bajó la vela siguiente?</p>
+<div class="bar half"><div><span>Los 6 toques que jugaste</span><b>83%</b></div><i style="--w:83.3%"></i></div>
+<div class="bar half r"><div><span>Los 1.734 toques</span><b>52%</b></div><i style="--w:51.6%"></i></div>
+<div class="bar half n"><div><span>Después de cualquier vela verde, sin mirar la línea</span><b>52%</b></div><i style="--w:52.1%"></i></div>
+<p class="s">La marca blanca es la mitad: lo que daría una moneda.</p>
+<p>La línea amarilla no agregó nada. Una vela verde cualquiera da lo mismo.</p>
+<h3>Una moneda también tiene buenas rachas</h3>
+<p>Lanza 6 monedas. Acertar 4 o más parece talento, pero pasa por pura suerte más o menos una de cada tres veces.</p>
+<div class="co" id="co"></div><button class="b" id="cb">Lanzar 6 monedas</button><p class="s" id="cm" aria-live="polite" style="margin-top:10px"></p>
+<h3>Ahora decide tú</h3>
+<p>Probamos la misma regla en Solana, otra criptomoneda. En 2023 acertó <b class="y">55%</b> de 416 toques. Ya no son seis, son cientos. ¿Se la enseñarías a alguien?</p>
+<div class="f" id="db"><button class="b" data-d="s" style="flex-basis:220px">Sí, son muchos casos</button><button class="b" data-d="n" style="flex-basis:220px">No, primero miraría otros años</button></div>
+<div id="dm" aria-live="polite"></div>
+</section>
+<section id="dos" data-t="Una de las próximas dos" hidden><h2 tabindex="-1">“Una de las próximas dos velas baja”</h2>
+<p>Suena a ventaja, porque se cumple más de 7 de cada 10 veces. El problema es que se cumple igual con patrón o sin patrón. Dos velas solo pueden salir de cuatro maneras:</p>
+<div class="four" id="four"></div>
+<p>En tres de las cuatro hay al menos una que baja. Eso es <b class="y">75%</b>, lo mismo que sacar al menos un sello en dos lanzamientos de moneda.</p>
+<h3>La prueba de la línea inventada</h3>
+<p>Para saber si la línea amarilla hacía algo, la movimos a lugares donde no hay nada y contamos otra vez. ¿Cuántas veces bajó al menos una de las dos velas siguientes?</p>
+<div class="bar"><div><span>Línea amarilla de verdad</span><b>77,6%</b></div><i style="--w:77.6%"></i></div>
+<div class="bar n"><div><span>Líneas inventadas</span><b>77,8%</b></div><i style="--w:77.8%"></i></div>
+<div class="bar n"><div><span>Cualquier vela verde</span><b>77,0%</b></div><i style="--w:77%"></i></div>
+<p>Dio casi igual. Ese porcentaje tan alto viene de darse dos oportunidades, no de la línea.</p>
+<p class="s">7.048 toques en Bitcoin, Ethereum, Solana y BNB. Da un poco más de 75% porque, después de una vela verde, el precio se devuelve apenas más de la mitad de las veces.</p>
+</section>
+<section id="doblar" data-t="Doblar para recuperar" hidden><h2 tabindex="-1">Ganar casi siempre y quedarte sin saldo</h2>
+<p>La idea es tentadora: si pierdes, arriesgas el doble en la siguiente. Cuando por fin aciertas, recuperas todo y ganas un poquito. Mira cuánto tienes que arriesgar si empiezas con $2.000 y fallas seis veces seguidas:</p>
+<div class="st" id="sts"></div>
+<p>Vas perdiendo <b class="y">$126.000</b> de tus $200.000 y ya no te alcanza para doblar otra vez. Todo eso era para ganar $2.000. Compruébalo con dinero de mentira:</p>
+<label for="ac">¿Cuántas velas aciertas de cada 100?</label>
+<select id="ac"><option value="50">50, como una moneda</option><option value="52">52, como la regla de la línea amarilla</option><option value="55">55, como el mejor año que encontramos</option></select>
+<svg id="ss" height="230" role="img" aria-label="Saldo ronda por ronda, doblando y arriesgando siempre lo mismo"></svg>
+<div class="f"><button class="b" id="s1">1 ronda</button><button class="b m" id="s100">100 rondas</button><button class="b" id="s0">Reiniciar</button></div>
+<div id="sm" aria-live="polite"></div>
+<p class="s">Una ronda termina cuando aciertas o cuando ya no te alcanza para doblar. Aquí, si aciertas, ganas lo mismo que arriesgaste. No incluye comisiones, que restan en cada operación.</p>
+<h3>Doblar no mejora la regla</h3>
+<p>Acertar 50 de cada 100 no deja ganancia en promedio, dobles o no. Lo que cambia al doblar es cómo se ve: muchas rondas buenas y chiquitas, y de pronto una que se lleva casi todo. Si empiezas con $200.000 y aciertas la mitad, cerca de 6 de cada 10 veces ese golpe llega antes de las 100 rondas.</p>
+</section>
+<section id="lista" data-t="Tu lista" hidden><h2 tabindex="-1">Cinco preguntas antes de creerle a un patrón</h2>
+<ol><li><b>¿Cuántas veces lo conté?</b>Seis aciertos no dicen casi nada. Busca cientos de casos y anota también los que fallaron.</li>
+<li><b>¿Funciona donde no lo encontré?</b>Pruébalo en otros años y en otro mercado. Si solo sirve donde lo descubriste, lo más probable es que fuera suerte.</li>
+<li><b>¿Le gana a una línea inventada?</b>Si cualquier línea da lo mismo, la tuya no está haciendo nada.</li>
+<li><b>¿Queda algo después de las comisiones?</b>En nuestros 7.048 toques, el precio se movió a favor en promedio 0,0005%. Casi cualquier comisión se come eso.</li>
+<li><b>¿Funciona sin doblar?</b>Mide siempre arriesgando lo mismo cada vez.</li></ol>
+<div class="k"><p><strong>Para practicar esta semana</strong></p><p>Abre una gráfica cualquiera y elige un patrón que te guste. Antes de que salga la siguiente vela, escribe “sube” o “baja”. Hazlo 20 veces, sin dinero, y anota aciertos y fallas.</p><p>Veinte no alcanzan para saber si sirve. Pero vas a notar lo fácil que es recordar solo los aciertos.</p></div>
+<h3>De dónde salen los números</h3>
+<p class="s">Contamos velas de una hora de Bitcoin, Ethereum, Solana y BNB, de enero de 2023 a noviembre de 2026 (fuente: Binance). Un toque es una vela verde que cierra muy cerca de la línea, después de tres velas que cerraron por debajo. Las velas que no se movieron no cuentan como acierto ni como falla. Podría existir una ventaja muy pequeña que no vimos, o una en otras velas u otros mercados. Escogimos la primera gráfica y los seis toques porque ahí la regla se ve bien: esa es la trampa que queríamos mostrarte.</p>
+</section>
+<section id="repaso" data-t="Repaso" hidden><h2 tabindex="-1">¿Te lo crees o lo cuentas?</h2><p>Si fallas, prueba otra vez. Solo cuenta el primer intento.</p><div id="qz"></div><div id="fin" aria-live="polite"></div>
+<p class="s">Esta lección es educativa y no recomienda comprar ni vender nada. Los precios son del pasado y el dinero es de mentira.</p></section>
+</main>
+<footer><button class="b" id="pv">Atrás</button><button class="b m" id="nx">Siguiente</button></footer>
+<script src="sonidos.js"></script>
+<script>{
+const son=window.son||new Proxy({},{get:()=>()=>{}});
+// velas: [apertura, máximo, mínimo, cierre, línea amarilla]. Precio real de Bitcoin por hora.
+const H={"c":[[97541,97650,97510,97532,97286],[97532,97642,97414,97539,97296],[97539,97691,97539,97684,97311],[97684,97741,97432,97546,97320],[97546,97634,97427,97570,97330],[97570,97704,97555,97595,97341],[97595,97660,97539,97643,97352],[97643,97653,97469,97525,97359],[97525,97547,97411,97547,97367],[97547,97583,97472,97531,97373],[97531,97682,97486,97603,97382],[97603,97626,97452,97487,97386],[97487,97487,97212,97249,97381],[97249,97331,97131,97164,97372],[97164,97366,97062,97366,97372],[97366,97389,97167,97181,97365],[97181,97336,97152,97336,97363],[97336,97336,97096,97126,97354],[97126,97212,96788,96842,97334],[96842,97030,96645,96970,97320],[96970,97092,96911,96911,97304],[96911,97115,96880,97053,97294],[97053,97169,96931,96983,97282],[96983,97000,96609,96873,97266],[96873,97108,96763,97058,97257],[97058,97161,96861,96910,97244],[96910,97282,96852,97165,97241],[97165,97187,96570,96866,97226],[96866,96885,96046,96118,97183],[96118,96444,96023,96319,97149],[96319,96534,96060,96509,97124],[96509,96638,96157,96229,97089],[96229,96280,96033,96215,97054],[96215,96260,96013,96026,97014],[96026,96328,95800,96243,96984],[96243,96445,96208,96377,96960],[96377,96463,95901,96068,96925],[96068,96299,95937,96144,96894],[96144,96319,96077,96166,96866],[96166,96396,96050,96106,96836],[96106,96300,95990,96063,96806],[96063,96511,96059,96458,96792],[96458,96482,96254,96412,96777],[96412,97047,96400,96800,96778],[96800,96899,95564,95659,96734],[95659,95945,95303,95335,96679],[95335,95725,95288,95480,96632],[95480,95771,95250,95341,96582],[95341,95596,95205,95531,96540],[95531,96267,95489,95971,96518],[95971,96413,95918,96409,96514],[96409,96413,95830,95875,96489],[95875,96009,95673,95780,96461],[95780,96059,95538,95638,96429],[95638,96300,95606,96266,96422],[96266,96323,96015,96064,96408],[96064,96290,96000,96200,96400],[96200,96301,95968,96071,96387],[96071,96111,95539,95609,96357]],"m":[16,26,43,50]},G=[{"r":-1,"c":[[65928,66116,65898,66046,65829],[66046,66093,65909,66013,65837],[66013,66013,65554,65636,65829],[65636,65982,65560,65951,65834],[65951,66205,65588,65794,65832],[65794,66125,65794,66047,65840],[66047,66384,65912,66229,65856],[66229,66275,65944,66024,65862],[66024,66076,65726,65895,65864],[65895,65959,65692,65923,65866],[65923,65986,65792,65920,65868],[65920,66134,65893,66072,65876],[66072,66081,65932,66044,65883],[66044,66138,65844,66114,65892],[66114,66313,66055,66058,65898],[66058,66208,65751,65830,65896],[65830,65843,65653,65805,65892],[65805,65816,65585,65663,65883],[65663,65739,65590,65616,65873],[65616,65798,65570,65691,65865],[65691,65821,65625,65790,65863],[65790,65790,65351,65442,65846]]},{"r":-1,"c":[[65951,66205,65588,65794,65832],[65794,66125,65794,66047,65840],[66047,66384,65912,66229,65856],[66229,66275,65944,66024,65862],[66024,66076,65726,65895,65864],[65895,65959,65692,65923,65866],[65923,65986,65792,65920,65868],[65920,66134,65893,66072,65876],[66072,66081,65932,66044,65883],[66044,66138,65844,66114,65892],[66114,66313,66055,66058,65898],[66058,66208,65751,65830,65896],[65830,65843,65653,65805,65892],[65805,65816,65585,65663,65883],[65663,65739,65590,65616,65873],[65616,65798,65570,65691,65865],[65691,65821,65625,65790,65863],[65790,65790,65351,65442,65846],[65442,65666,65420,65633,65838],[65633,65758,65608,65639,65830],[65639,65792,65590,65740,65826],[65740,65740,65541,65555,65816]]},{"r":-1,"c":[[65790,65790,65351,65442,65846],[65442,65666,65420,65633,65838],[65633,65758,65608,65639,65830],[65639,65792,65590,65740,65826],[65740,65740,65541,65555,65816],[65555,65589,64988,65167,65790],[65167,65221,64864,64880,65755],[64880,65216,64822,64910,65721],[64910,65024,64728,64958,65692],[64958,64961,64705,64757,65655],[64757,64900,64650,64681,65617],[64681,64948,64680,64869,65587],[64869,64935,64687,64847,65558],[64847,65218,64835,65148,65542],[65148,65210,65014,65170,65528],[65170,65228,65014,65195,65515],[65195,65235,65052,65099,65498],[65099,65114,64762,64974,65478],[64974,65168,64944,65086,65462],[65086,65188,64925,65117,65449],[65117,65464,65078,65457,65449],[65457,65470,65272,65318,65444]]},{"r":-1,"c":[[64085,64206,64085,64181,64782],[64181,64200,63980,64024,64752],[64024,64063,63965,64010,64723],[64010,64039,64000,64003,64695],[64003,64010,63810,63876,64663],[63876,64025,63830,64000,64637],[64000,64070,63996,64070,64614],[64070,64113,64047,64064,64593],[64064,64124,64043,64124,64574],[64124,64268,64107,64172,64559],[64172,64217,64126,64214,64545],[64214,64272,64170,64182,64531],[64182,64242,64123,64207,64518],[64207,64356,64194,64267,64508],[64267,64475,64267,64416,64505],[64416,64438,64388,64388,64500],[64388,64393,64313,64340,64494],[64340,64430,64263,64344,64488],[64344,64426,64344,64412,64485],[64412,64429,64363,64375,64481],[64375,64507,64350,64507,64482],[64507,64542,64457,64462,64481]]},{"r":1,"c":[[64064,64124,64043,64124,64574],[64124,64268,64107,64172,64559],[64172,64217,64126,64214,64545],[64214,64272,64170,64182,64531],[64182,64242,64123,64207,64518],[64207,64356,64194,64267,64508],[64267,64475,64267,64416,64505],[64416,64438,64388,64388,64500],[64388,64393,64313,64340,64494],[64340,64430,64263,64344,64488],[64344,64426,64344,64412,64485],[64412,64429,64363,64375,64481],[64375,64507,64350,64507,64482],[64507,64542,64457,64462,64481],[64462,64528,64428,64528,64483],[64528,64582,64489,64557,64486],[64557,64600,64492,64530,64487],[64530,64530,64404,64418,64485],[64418,64458,64294,64438,64483],[64438,64460,64342,64370,64478],[64370,64494,64353,64480,64479],[64480,64549,64478,64538,64481]]},{"r":-1,"c":[[64984,65056,64908,64961,64878],[64961,64961,64790,64821,64876],[64821,64821,63792,63792,64833],[63792,63940,63606,63756,64791],[63756,63827,63469,63488,64740],[63488,63530,63059,63231,64681],[63231,63306,63108,63186,64622],[63186,63375,63168,63344,64572],[63344,63362,63221,63351,64524],[63351,63624,63323,63452,64482],[63452,63661,63395,63641,64449],[63641,63669,63456,63506,64412],[63506,63546,63406,63428,64374],[63428,63581,63369,63394,64335],[63394,63555,63294,63473,64301],[63473,63593,63352,63450,64268],[63450,63570,63365,63547,64240],[63547,63588,62742,63104,64195],[63104,63550,62965,63412,64164],[63412,64027,63269,63928,64155],[63928,64100,63774,64043,64151],[64043,64043,63504,63686,64133]]}];
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll('section')],KEY='escuela-l2-v1';
+let st={v:0,g:[],q:{},d:''},cur=0,shown=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const cop=n=>(n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('es-CO'),dec=n=>String(n).replace('.',',');
+function chart(el,c,n,marks,q){const W=el.clientWidth;if(!W)return;const h=+el.getAttribute('height'),all=c.flat(),hi=Math.max(...all),lo=Math.min(...all),y=v=>h-24-(v-lo)/(hi-lo)*(h-48),sp=(W-20)/n,x=i=>10+sp*(i+.5),w=Math.max(3,sp*.66);
+ let s=q?`<rect x="${x(q)-sp/2}" y="8" width="${W-10-x(q)+sp/2}" height="${h-16}" rx="6" fill="#1c3568"/><text x="${(x(q)-sp/2+W-10)/2}" y="${h/2}" text-anchor="middle" style="font-size:24px">?</text>`:'';
+ c.forEach((k,i)=>{const f=k[3]>=k[0]?'var(--up)':'var(--dn)',t=y(Math.max(k[0],k[3])),b=y(Math.min(k[0],k[3]));s+=`<path d="M${x(i)} ${y(k[1])}V${y(k[2])}" stroke="${f}" stroke-width="1.5"/><rect x="${x(i)-w/2}" y="${t}" width="${w}" height="${Math.max(2,b-t)}" fill="${f}"/>`});
+ s+=`<polyline fill="none" stroke="var(--y)" stroke-width="3" stroke-linejoin="round" points="${c.map((k,i)=>x(i)+','+y(k[4])).join(' ')}"/>`;
+ marks.forEach(i=>s+=`<circle cx="${x(i)}" cy="${y(c[i][4])}" r="12" fill="none" stroke="#fff" stroke-width="2.5"/>`);el.innerHTML=s}
+const pj=(red,m)=>{const a=red?'#f2495c':'#1fc77e',d=red?'#c02a40':'#119a5e',i='#13203f';return`<svg viewBox="0 0 120 168" aria-hidden="true"><path d="M60 6V40M42 132V154M78 132V154" stroke="${d}" stroke-width="9" stroke-linecap="round"/><path d="M34 156h16M70 156h16" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M20 84Q6 ${m==='yay'?'76 6 54':'90 8 108'}M100 84Q114 ${m==='yay'?'76 114 54':'90 112 108'}" stroke="${d}" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="18" y="28" width="84" height="108" rx="16" fill="${a}"/><circle cx="43" cy="66" r="15" fill="#fff"/><circle cx="77" cy="66" r="15" fill="#fff"/><circle cx="46" cy="68" r="7.5" fill="${i}"/><circle cx="80" cy="68" r="7.5" fill="${i}"/>${red?`<path d="M32 46h20M68 46h20" stroke="${i}" stroke-width="4" stroke-linecap="round"/>`:''}<path d="${m==='yay'?'M44 92Q60 118 76 92Z':'M48 95Q60 107 72 95'}" fill="${m==='yay'?i:'none'}" stroke="${i}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+son.velita=pj(false,'yay');
+// adivina la vela
+function game(){const all=st.g.length===G.length,op=shown||all,i=op?st.g.length-1:st.g.length,r=G[i],n=r.c.length;
+ $('nx').classList.toggle('m',all);$('nx').textContent=all?'Siguiente':'Saltar el juego';
+ chart($('gs'),op?r.c:r.c.slice(0,n-1),n+1,[n-2],op?0:n-1);$('gb').hidden=op;
+ const mine=st.g.filter((a,j)=>a===G[j].r).length,rule=st.g.filter((a,j)=>G[j].r<0).length;
+ if(!op){$('gm').innerHTML=`<p class="s">Toque ${i+1} de 6.${i?` Llevas ${mine} de ${i}. La regla “siempre baja” lleva ${rule}.`:''}</p>`;return}
+ const que=r.r<0?'bajó':'subió';
+ $('gm').innerHTML=all?`<div class="k"><p><strong>La última ${que}. Acertaste ${mine} de 6.</strong></p><p>La regla “cuando llega a la amarilla, baja” acertó 5 de 6. Eso es 83%. ¿Ya le creerías? En la siguiente parte contamos todas las demás.</p></div><button class="b" id="gn">Jugar otra vez</button><p class="s" style="margin-top:14px">Son seis toques seguidos de Bitcoin, de julio de 2026.</p>`
+ :`<div class="k"><p><strong>${st.g[i]===r.r?'Acertaste':'Esta vez no'}: la vela ${que}.</strong></p><p>Llevas ${mine} de ${i+1}. La regla “siempre baja” lleva ${rule}.</p></div><button class="b m" id="gn" style="width:100%">Siguiente toque</button>`;
+ $('gn').onclick=()=>{if(all)st.g=[];shown=false;save();game();$('gs').scrollIntoView({block:'center'})}}
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(st.g.length>5)return;st.g.push(+b.dataset.g);const bien=+b.dataset.g===G[st.g.length-1].r;bien?son.ok('#gm .k'):G[st.g.length-1].r<0?son.baja():son.sube();shown=true;save();game();$('gn').focus({preventScroll:true})});
+// monedas
+let cn=0,ch=0;const coins=a=>$('co').innerHTML=a.map(v=>`<span class="${v?'si':''}" role="img" aria-label="${v?'acierto':'falla'}">${v?'✓':'×'}</span>`).join('');
+coins([1,0,1,1,0,1]);$('cm').textContent='Este ejemplo acertó 4 de 6. Prueba varias veces.';
+$('cb').onclick=()=>{const a=Array.from({length:6},()=>Math.random()<.5?1:0),k=a.reduce((x,y)=>x+y);cn++;if(k>3)ch++;son.precio(k/6);coins(a);$('cm').textContent=`Acertaste ${k} de 6 por suerte. En ${cn} ${cn===1?'intento':'intentos'}, sacaste 4 o más ${ch} ${ch===1?'vez':'veces'}.`};
+// años y mercados
+const Y=[['Bitcoin',53.9,52.4,48.6,51.5],['Ethereum',52.7,54.4,48.2,51.5],['Solana',55.3,54.5,49.4,53.5],['BNB',50.9,54.9,51.8,53]];
+function dec2(){if(!st.d)return;$('db').hidden=true;$('dm').innerHTML=`<div class="k"><p><strong>${st.d==='n'?'Buena decisión.':'Es lo que casi todo el mundo pensaría.'} En 2025, en Solana, acertó 49%.</strong></p><p>Fueron 451 toques con la misma regla. La ventaja de 2023 desapareció justo cuando alguien ya la estaría usando.</p></div>
+ <p>Aquí están los cuatro mercados y los cuatro años. Cada número es el porcentaje de veces que la vela siguiente bajó:</p><table><thead><tr><th></th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody>${Y.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(v=>`<td class="${v===55.3?'w':v<50?'l':''}">${v.toFixed(1).replace('.',',')}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ <p>Con 16 casillas, alguna tiene que salir bonita por suerte. Si solo te muestran la amarilla, parece un hallazgo. Si te muestran todas, ves que se mueven alrededor de la mitad.</p><p class="s">2026 va hasta noviembre.</p>`}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st.d=b.dataset.d;save();dec2();st.d==='n'?son.ok('#dm .k'):son.no()});
+$('four').innerHTML=[[0,0],[0,1],[1,0],[1,1]].map(p=>`<div><svg viewBox="0 0 60 60" aria-hidden="true">${p.map((u,i)=>`<path d="M${18+i*24} 4V56" stroke="${u?'var(--up)':'var(--dn)'}" stroke-width="2"/><rect x="${10+i*24}" y="14" width="16" height="32" fill="${u?'var(--up)':'var(--dn)'}"/>`).join('')}</svg>${p[0]?'Sube':'Baja'}, ${p[1]?'sube':'baja'}<br><b style="color:${p[0]&&p[1]?'var(--dn)':'var(--y)'}">${p[0]&&p[1]?'Falla':'Se cumple'}</b></div>`).join('');
+// doblar
+$('sts').innerHTML=[2,4,8,16,32,64].map(v=>`<div>$${v}.000<i style="height:${v*2}px"></i></div>`).join('');
+let A,B,won,big;const reset=()=>{A=[2e5];B=[2e5];won=0;big=0;sim()};
+function round(){let a=A.at(-1),b=B.at(-1),t=2e3;if(a<t)return false;const p=+$('ac').value/100;
+ for(;;){const ok=Math.random()<p;if(b>=2e3)b+=ok?2e3:-2e3;if(ok){a+=t;won++;break}a-=t;t*=2;if(a<t){big++;break}}
+ A.push(a);B.push(b);return true}
+function sim(){const el=$('ss'),W=el.clientWidth,n=A.length-1,out=A.at(-1)<2e3;
+ if(W){const h=230,hi=Math.max(26e4,...A,...B),lo=0,y=v=>h-16-(v-lo)/(hi-lo)*(h-32),x=i=>12+i/Math.max(20,n)*(W-180);
+ const ln=(d,c)=>`<polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" points="${d.map((v,i)=>x(i)+','+y(v)).join(' ')}"/><circle cx="${x(n)}" cy="${y(d.at(-1))}" r="5" fill="${c}"/>`;
+ let ya=y(A.at(-1)),yb=y(B.at(-1));if(Math.abs(ya-yb)<20){const m=Math.min(h-28,Math.max(28,(ya+yb)/2)),s=ya>=yb?1:-1;ya=m+s*11;yb=m-s*11}
+ el.innerHTML=`<path d="M12 ${y(2e5)}H${x(n)}" stroke="#5f77a8" stroke-dasharray="4 5"/>`+ln(B,'#9db4e6')+ln(A,'var(--dn)')+`<text x="${x(n)+12}" y="${ya+5}" style="fill:var(--dn)">Doblando ${cop(A.at(-1))}</text><text x="${x(n)+12}" y="${yb+5}" style="fill:#9db4e6">Igual ${cop(B.at(-1))}</text>`}
+ $('sm').innerHTML=n?`<div class="k"><p><strong>Ganaste ${won} de ${n} ${n===1?'ronda':'rondas'} doblando y tienes ${cop(A.at(-1))}.</strong></p><p>Arriesgando siempre $2.000 en las mismas velas tendrías ${cop(B.at(-1))}. ${out?'Doblando ya no te alcanza ni para empezar otra ronda.':big?`${big===1?'Una sola racha mala hizo':`${big} rachas malas hicieron`} casi todo el daño.`:n<100?'Dale a 100 rondas para ver qué pasa con más tiempo.':'Esta vez no llegó la racha mala. Sigue jugando y mira cuánto dura la suerte.'}</p></div>`:'<p class="s">Empiezas con $200.000 de mentira.</p>';
+ $('s1').disabled=$('s100').disabled=out}
+$('s1').onclick=()=>{round();sim();son.precio(A.at(-1)/4e5)};$('s100').onclick=()=>{for(let i=0;i<100&&round();i++);sim()};$('s0').onclick=reset;$('ac').onchange=reset;
+// repaso: [texto, [[opción, explicación]...], correcta]
+const Q=[['Hoy un patrón acertó 8 de 10 veces. ¿Qué haces?',[['Arriesgo más mientras dure la racha','Diez casos son muy pocos. Una racha así puede salir por suerte.'],['Lo sigo contando otros días, sin dinero','Con cientos de casos empiezas a saber si sirve.'],['Se lo enseño a otras personas como regla','Todavía no sabes si funciona. Primero hay que contar más.']],1],
+['Una regla acertó 55% un año y 49% otro. ¿Qué piensas?',[['La uso, porque una vez funcionó','Ese año ya pasó. Cuando la probaron después, desapareció.'],['Lo más probable es que el 55% fuera suerte','Una ventaja real debería notarse también donde no la buscaste.'],['Espero a que vuelva el año bueno','No hay forma de saber cuándo sería, ni si existe.']],1],
+['Alguien promete: “una de las próximas dos velas baja, 75% seguro”. ¿Qué significa?',[['Que encontró un buen patrón','Prueba la misma frase con una moneda: también da 75%.'],['Que hay que entrar en las dos','Darse dos oportunidades no mejora cada una.'],['Nada especial','Con una moneda pasa lo mismo.']],2],
+['Fallaste la primera. ¿Qué tan probable es acertar la segunda?',[['Más o menos igual que antes','La vela no recuerda que perdiste.'],['Más alta, porque ya tocaba','Las velas no tienen turnos.'],['Casi segura si arriesgo el doble','Doblar cambia cuánto arriesgas, no lo que hace el precio.']],0],
+['Doblando, ganaste 60 rondas seguidas. ¿Tu regla es buena?',[['Sí, 60 seguidas no es suerte','Doblando, casi todas las rondas terminan bien, aunque adivines con una moneda.'],['No lo sé: tengo que medirla sin doblar','Así ves cuánto acierta de verdad, sin que doblar lo tape.'],['Sí, y ya puedo empezar con más','El golpe grande llega de una sola vez, y sería más grande.']],1]];
+function quiz(){$('qz').innerHTML=Q.map((q,i)=>{const a=st.q[i]||[],ok=a.includes(q[2]);return`<fieldset><legend>${q[0]}</legend>${q[1].map((o,j)=>`<button class="b o ${ok&&j===q[2]?'ok':''}" data-i="${i}" data-j="${j}" ${ok||a.includes(j)?'disabled':''}>${o[0]}${ok&&j===q[2]?' ✓':''}</button>`).join('')}<div aria-live="polite">${a.length?`<p><b>${ok?'Eso es.':'Todavía no. Prueba otra.'}</b> ${q[1][a.at(-1)][1]}</p>`:''}</div></fieldset>`}).join('');
+ document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const k=b.dataset.i;(st.q[k]=st.q[k]||[]).push(+b.dataset.j);+b.dataset.j===Q[k][2]?son.ok(`[data-i='${k}'].ok`):son.no();save();quiz();if($('again'))son.fin();document.querySelector(`[data-i="${k}"]:not(:disabled)`)?.focus()});
+ if(!Q.every((q,i)=>(st.q[i]||[]).includes(q[2]))){$('fin').innerHTML='';return}
+ const n=Q.filter((q,i)=>st.q[i][0]===q[2]).length;
+ $('fin').innerHTML=`<div class="k"><p><strong>Terminaste la lección. ${n} de 5 al primer intento.</strong></p><p>La próxima vez que alguien te muestre una regla que “casi siempre gana”, ya tienes cinco preguntas para hacerle.</p></div><button class="b" id="again">Empezar de nuevo</button><p></p>`;
+ $('again').onclick=()=>{st={v:0,g:[],q:{},d:''};shown=false;save();quiz();$('db').hidden=false;$('dm').innerHTML='';go(0)}}
+// navegación
+$('nav').innerHTML=S.map((s,i)=>`<button data-n="${i}" aria-label="${s.dataset.t}"></button>`).join('');
+const draw=()=>[()=>chart($('hs'),H.c,H.c.length,H.m),game,,,sim][cur]?.();
+function show(foc){const i=S.findIndex(s=>s.id===location.hash.slice(1));cur=i<0?0:i;S.forEach((s,j)=>s.hidden=j!==cur);st.v=Math.max(st.v,cur);save();
+ document.querySelectorAll('nav button').forEach((b,j)=>{b.toggleAttribute('aria-current',j===cur);b.className=j<=st.v?'v':''});$('don').textContent=`Parte ${cur+1} de ${S.length}: ${S[cur].dataset.t}`;
+ $('pv').hidden=!cur;$('nx').hidden=cur===S.length-1;$('nx').classList.add('m');$('nx').textContent='Siguiente';draw();scrollTo(0,0);if(foc)S[cur].querySelector('h1,h2').focus({preventScroll:true})}
+const go=i=>{location.hash=S[i].id};
+$('nx').onclick=()=>go(cur+1);$('pv').onclick=()=>go(cur-1);document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>go(+b.dataset.n));
+addEventListener('hashchange',()=>show(true));let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;draw()}});
+function start(d){try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}if(d&&d.g)Object.assign(st,d);A=[2e5];B=[2e5];won=big=0;quiz();dec2();show()}
+window.claude?.hot?.snapshot?.(()=>st);if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}</script></body></html>
